@@ -1,0 +1,38 @@
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), filter var(--duration) var(--ease); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.reveal[data-reveal="blur"] { filter: blur(10px); transform: translateY(10px) scale(.99); }
+.reveal[data-reveal="blur"].is-visible { filter: blur(0); transform: none; }
+.reveal[data-reveal="rotate"] { transform: perspective(900px) rotateX(10deg) translateY(20px); transform-origin: 50% 100%; }
+.reveal[data-reveal="rotate"].is-visible { transform: perspective(900px) rotateX(0) translateY(0); }
+.hero-copy > *, .hero-art > * { animation: hero-rise var(--duration) var(--ease) both; }
+.hero-copy > :nth-child(1) { animation-delay: 80ms; }
+.hero-copy > :nth-child(2) { animation-delay: 150ms; }
+.hero-copy > :nth-child(3) { animation-delay: 240ms; }
+.hero-copy > :nth-child(4) { animation-delay: 320ms; }
+.hero-copy > :nth-child(5) { animation-delay: 410ms; }
+.hero-art > * { animation-name: hero-float-in; }
+.hero-art > :nth-child(2) { animation-delay: 130ms; }
+.hero-art > :nth-child(3) { animation-delay: 220ms; }
+.hero-art > :nth-child(4), .hero-art > :nth-child(5) { animation-delay: 300ms; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-float-in { from { opacity: 0; transform: scale(.94) translateY(18px); } to { opacity: 1; } }
+@keyframes orbit-turn { to { transform: rotate(336deg) scaleY(.78); } }
+body[data-motion="split"] .hero-name { animation: text-focus 950ms cubic-bezier(.17,.67,.23,1) both; }
+body[data-motion="focus"] .hero-name { animation: text-focus 1100ms ease both; }
+body[data-motion="glitch"] .hero-name { animation: glitch-in 850ms steps(1,end) both; }
+body[data-motion="float"] .hero-art { animation: gentle-float 6s ease-in-out infinite; }
+body[data-motion="type"] .hero-role { animation: type-glow 2.8s ease-in-out infinite alternate; }
+body[data-motion="tilt"] .portrait-frame { animation: tilt-in 900ms cubic-bezier(.2,.8,.2,1) both; }
+body[data-motion="blur"] .hero-copy { animation: hero-blur 1.1s ease both; }
+body .hero-name.name-refresh { animation: text-focus 650ms ease both; }
+@keyframes text-focus { from { opacity: 0; filter: blur(12px); letter-spacing: .1em; } to { opacity: 1; filter: blur(0); } }
+@keyframes glitch-in { 0% { opacity: 0; clip-path: inset(0 100% 0 0); } 25% { clip-path: inset(15% 0 55% 0); text-shadow: 4px 0 var(--accent-2); } 45% { clip-path: inset(55% 0 10% 0); text-shadow: -3px 0 var(--accent); } 70% { clip-path: inset(0); text-shadow: 2px 0 var(--accent-2); } 100% { opacity: 1; text-shadow: none; } }
+@keyframes gentle-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes type-glow { to { text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 30%, transparent); } }
+@keyframes tilt-in { from { opacity: 0; transform: perspective(900px) rotateY(-12deg) rotateX(6deg); } to { opacity: 1; transform: perspective(900px) rotateY(0) rotateX(0); } }
+@keyframes hero-blur { from { opacity: 0; filter: blur(8px); transform: translateY(13px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; filter: none; }
+  .particle-canvas { display: none; }
+}
